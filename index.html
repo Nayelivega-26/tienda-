@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#1e1e1e" />
+    <title>🛍️ Artisan Soul | Tienda Virtual</title>
+
+    <!-- Fuentes e íconos -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+
+  <body>
+    <!-- 🔹 Menú lateral -->
+    <aside class="sidebar">
+      <h2>🛍️ Artisan Soul</h2>
+      <nav>
+        <ul>
+          <li onclick="goHome()"><i class="fas fa-home"></i> Inicio</li>
+          <li onclick="showStore()"><i class="fas fa-gift"></i> Productos</li>
+          <li><i class="fas fa-shopping-cart"></i> Carrito</li>
+          <li><i class="fas fa-envelope"></i> Contacto</li>
+          <li onclick="showRegister()"><i class="fas fa-user-plus"></i> Registro</li>
+          <li><i class="fas fa-circle-question"></i> Ayuda</li>
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- 🔹 Contenedor principal -->
+    <div class="main-content">
+      <header>
+        <h1>Bienvenido a Artisan Soul</h1>
+        <div class="user-controls">
+          <i class="fas fa-user-circle" title="Perfil"></i>
+          <i class="fas fa-sign-out-alt" title="Cerrar sesión" onclick="logout()"></i>
+        </div>
+      </header>
+
+      <!-- Página de Login -->
+      <main id="loginPage" class="login-page">
+        <div class="login-box">
+          <h2>Iniciar Sesión</h2>
+          <input id="user" type="text" placeholder="Usuario o Email" />
+          <input id="password" type="password" placeholder="Contraseña" />
+          <button onclick="login()">Entrar</button>
+          <p class="msg">Ingresa tus datos para acceder a la tienda</p>
+          <p class="extra">
+            ¿No tienes una cuenta?
+            <a href="#" onclick="showRegister()">Crear cuenta</a>
+          </p>
+        </div>
+      </main>
+
+      <!-- Página de Registro -->
+      <main id="registerPage" class="register-page hidden">
+        <div class="register-box">
+          <h2>Crear Cuenta</h2>
+          <input id="regName" type="text" placeholder="Nombre" />
+          <input id="regLastName" type="text" placeholder="Apellidos" />
+          <input id="regEmail" type="email" placeholder="Correo electrónico" />
+          <input id="regVerifyEmail" type="email" placeholder="Verificar correo" />
+          <input id="regPass" type="password" placeholder="Contraseña" />
+          <input id="regConfirmPass" type="password" placeholder="Confirmar contraseña" />
+          <select id="regGender">
+            <option value="" disabled selected>Selecciona tu género</option>
+            <option value="Femenino">Femenino</option>
+            <option value="Masculino">Masculino</option>
+            <option value="Otro">Otro</option>
+          </select>
+          <button onclick="register()">Registrar</button>
+          <p class="msg">Crea tu cuenta para acceder a la tienda</p>
+          <p class="extra">
+            ¿Ya tienes una cuenta?
+            <a href="#" onclick="showLogin()">Iniciar sesión</a>
+          </p>
+        </div>
+      </main>
+
+      <!-- Página de Productos -->
+      <main id="storePage" class="store-page hidden">
+        <section class="products">
+          <h2>Nuestros Productos</h2>
+          <div class="product-list">
+            
+            <div class="product">
+              <img src="producto01.jpg" alt="Artesanía 1" />
+              <h3>Artesanía 1</h3>
+              <p>Hecha a mano con amor 💖</p>
+              <button>Agregar al carrito</button>
+            </div>
+
+            <div class="product">
+              <img src="producto02.jpeg" alt="Artesanía 2" />
+              <h3>Artesanía 2</h3>
+              <p>Ideal para decorar tu hogar 🏡</p>
+              <button>Agregar al carrito</button>
+            </div>
+
+            <div class="product">
+              <img src="producto03.jpg" alt="Artesanía 3" />
+              <h3>Artesanía 3</h3>
+              <p>Souvenir peruano hecho a mano 🇵🇪</p>
+              <button>Agregar al carrito</button>
+            </div>
+
+            <div class="product">
+              <img src="producto04.png" alt="Artesanía 4" />
+              <h3>Artesanía 4</h3>
+              <p>Decoración artesanal única ✨</p>
+              <button>Agregar al carrito</button>
+            </div>
+
+            <div class="product">
+              <img src="producto05.jpeg" alt="Artesanía 4" />
+              <h3>Artesanía 4</h3>
+              <p>Adornos artesanales de madera</p>
+              <button>Agregar al carrito</button>
+            </div>
+
+            <div class="product">
+              <img src="producto06.jpeg" alt="Artesanía 4" />
+              <h3>Artesanía 4</h3>
+              <p>Adornos con reciclaje o materiales mixtos</p>
+              <button>Agregar al carrito</button>
+            </div>
+
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        <p>© 2025 Artisan Soul — Todos los derechos reservados.</p>
+      </footer>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+      function showRegister() {
+        document.getElementById("loginPage").classList.add("hidden");
+        document.getElementById("registerPage").classList.remove("hidden");
+        document.getElementById("storePage").classList.add("hidden");
+      }
+
+      function showLogin() {
+        document.getElementById("registerPage").classList.add("hidden");
+        document.getElementById("loginPage").classList.remove("hidden");
+        document.getElementById("storePage").classList.add("hidden");
+      }
+
+      function showStore() {
+        document.getElementById("loginPage").classList.add("hidden");
+        document.getElementById("registerPage").classList.add("hidden");
+        document.getElementById("storePage").classList.remove("hidden");
+      }
+
+      function login() {
+        const user = document.getElementById("user").value;
+        const pass = document.getElementById("password").value;
+        if (user && pass) showStore();
+        else alert("Por favor, completa ambos campos.");
+      }
+
+      function register() {
+        const name = regName.value.trim();
+        const last = regLastName.value.trim();
+        const email = regEmail.value.trim();
+        const verifyEmail = regVerifyEmail.value.trim();
+        const pass = regPass.value;
+        const confirm = regConfirmPass.value;
+        const gender = regGender.value;
+
+        if (!name || !last || !email || !verifyEmail || !pass || !confirm || !gender)
+          return alert("Por favor, completa todos los campos.");
+
+        if (email !== verifyEmail) return alert("Los correos no coinciden.");
+        if (pass !== confirm) return alert("Las contraseñas no coinciden.");
+
+        alert(`Cuenta creada con éxito 🎉\nBienvenida/o, ${name} ${last}!`);
+        showLogin();
+      }
+
+      function logout() {
+        showLogin();
+        user.value = "";
+        password.value = "";
+      }
+
+      function goHome() {
+        showLogin();
+      }
+    </script>
+  </body>
+</html>
